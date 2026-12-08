@@ -1,0 +1,57 @@
+{
+  "schema": "framecadence.handoff/1",
+  "title": "Station light study · cut handoff pair check",
+  "project": "Station light study",
+  "timebase": "29.97-drop",
+  "note": "Each row pairs a programme 29.97 drop-frame clock with the source-reel clock written on the handoff. The checker reads the pair through the live conform and verifies the native fields actually used.",
+  "rows": [
+    {
+      "id": "H01-mixed-canopy",
+      "kind": "entry",
+      "program_tc": "00:00:00:02",
+      "source_reel": "A",
+      "source_tc": "00:00:00:02",
+      "note": "Programme frame 2 mixes reel A film frames 1 (top/even rows, take 3) and 2 (bottom/odd rows, take 1); source clock :02 resolves to native ticks 4-5."
+    },
+    {
+      "id": "H02-panel-trap",
+      "kind": "entry",
+      "program_tc": "00:00:00:02",
+      "source_reel": "A",
+      "source_tc": "00:00:00:01",
+      "note": "Both codes locate. Source :01 resolves to ticks 2-3, the unmixed film frame 1 shown in the source panel; the programme actually uses the ticks 4-5 window from H01."
+    },
+    {
+      "id": "H03-crossing-20",
+      "kind": "entry",
+      "program_tc": "00:00:00:20",
+      "source_reel": "B",
+      "source_tc": "00:00:00:05",
+      "note": "First frame of crossing on the progressive 25 fps reel B; the 29.97 clock :05 maps by rate to native frame 4."
+    },
+    {
+      "id": "H04-drop-jump",
+      "kind": "entry",
+      "program_tc": "00:01:00:00",
+      "source_reel": "A",
+      "source_tc": "00:00:00:02",
+      "note": "The programme code is a label skipped by the 1-minute drop; the checker retains the two flanking windows 00:00:59:29 (frame 1799) and 00:01:00:02 (frame 1800). This 68-frame programme is far shorter, so the row is out of range."
+    },
+    {
+      "id": "H05-source-oob",
+      "kind": "entry",
+      "program_tc": "00:00:00:02",
+      "source_reel": "A",
+      "source_tc": "00:00:05:00",
+      "note": "Source clock 00:00:05:00 is index 150 and maps to A native tick 300; reel A has only 105 field ticks. The written window and the last in-range edge window (tick 104, tail fill) are both retained."
+    },
+    {
+      "id": "H06-addendum",
+      "kind": "supplement",
+      "program_tc": "00:00:00:02",
+      "source_reel": "A",
+      "source_tc": "00:00:00:02",
+      "note": "补行 (supplementary row). It is checked as its own pair and never counted as an alternative source for H01/H02."
+    }
+  ]
+}

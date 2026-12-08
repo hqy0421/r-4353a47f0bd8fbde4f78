@@ -23,6 +23,7 @@ class Workbench:
         self.strip_cells = []
         self.selected_shot = None
         self.selected_reel = None
+        self.handoff_window = None
         self.root.title("FrameCadence")
         self.root.geometry("1080x790")
         self.root.minsize(970, 726)
@@ -66,6 +67,7 @@ class Workbench:
             ("Open project…", self.open_dialog), ("Save project…", self.save_dialog),
             ("Export frame…", self.export_dialog), ("Inspect reference…", self.reference_dialog),
             ("Colour proof…", self.open_colour_proof),
+            ("Handoff check…", self.open_handoff),
         )
         for label, command in reversed(actions):
             ttk.Button(header, text=label, command=command).pack(side="right", padx=2)
@@ -73,6 +75,12 @@ class Workbench:
     def open_colour_proof(self):
         from ..lab import LabWindow
         return LabWindow(self.root, self.session.project, self.session.cursor)
+
+    def open_handoff(self):
+        from .handoff_panel import HandoffWindow
+        panel = HandoffWindow(self)
+        self.handoff_window = panel
+        return panel
 
     def _build_review(self):
         review = ttk.Frame(self.root, padding=(14, 6))
